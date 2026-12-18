@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer",
+      "id": "size",
+      "lean_fragment": "∀ (n : ℕ), 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $G$ be a finite abelian group, written additively",
+      "id": "ambient-group",
+      "lean_fragment": "∀ (G : Type) [AddCommGroup G] [Fintype G]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose Sylow $2$-subgroup is cyclic",
+      "id": "cyclic-sylow-two",
+      "lean_fragment": "(P : Sylow 2 (Multiplicative G)),\n      IsCyclic ↥(P.toSubgroup) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indexed family $g$ has exactly $n$ entries",
+      "id": "indexed-family",
+      "lean_fragment": "∀ (g : Fin n → G),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Explicitly, for every vector of nonnegative integer multiplicities $k=(k_0,\\ldots,k_{n-1})\\in\\mathbb{Z}_{\\ge 0}^n$ satisfying\n$$\n\\sum_{i=0}^{n-1} k_i=n,",
+      "id": "multiplicity-and-size",
+      "lean_fragment": "(∀ k : Fin n → ℕ,\n          Finset.univ.sum k = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=0}^{n-1} k_i g_i=\\sum_{i=0}^{n-1}g_i,",
+      "id": "sum-matches-all-ones",
+      "lean_fragment": "Finset.univ.sum (fun i : Fin n => k i • g i) =\n            Finset.univ.sum g →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "we have $k_i=1$ for every $i$.",
+      "id": "only-all-ones",
+      "lean_fragment": "∀ i, k i = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|G|\\ge 2^n-2^{\\lfloor\\log_2 n\\rfloor}.",
+      "id": "order-bound",
+      "lean_fragment": "2 ^ n - 2 ^ (Nat.log2 n) ≤ Fintype.card G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb7cfd4b6369b238d88f7feb3baa33b63641f780",
+  "reading": {
+    "en": {
+      "contribution": "Take at least two indexed elements of a finite abelian group whose Sylow two subgroup is cyclic. Suppose that selecting the same number of entries with repetition gives the sum of the original family only when each entry is selected once. Genkin conjectures that the group order is at least two raised to the family size minus the largest power of two no greater than the family size.",
+      "credit": "Vadim Genkin posed this conjecture in 2026 and reported verification through family size seven. J. A. R. Fonollosa introduced the unique multiset sum condition and conjectured the bound for cyclic groups. M. Inal proved the general minimum order and characterized equality. T. N. Sitjar verified the cyclic group cases for family sizes eight and nine by exhaustive search.",
+      "motivation": "A family with unique multiset sums lets a Fourier transform recover the permanent of a matrix exactly. The group order determines the transform length, so a lower bound tells us how short this transform can be.",
+      "statement": "Let $n\\ge 2$ be an integer and let $G$ be a finite abelian group, written additively, whose Sylow $2$-subgroup is cyclic. Suppose that $g=(g_0,\\ldots,g_{n-1})$ is a family in $G$ with unique multiset sums (UMS) in the sense of Definition 1.\n\nExplicitly, for every vector of nonnegative integer multiplicities $k=(k_0,\\ldots,k_{n-1})\\in\\mathbb{Z}_{\\ge 0}^n$ satisfying\n$$\n\\sum_{i=0}^{n-1} k_i=n,\\qquad\n\\sum_{i=0}^{n-1} k_i g_i=\\sum_{i=0}^{n-1}g_i,\n$$\nwe have $k_i=1$ for every $i$.\n\nProve that\n$$\n|G|\\ge 2^n-2^{\\lfloor\\log_2 n\\rfloor}.\n$$",
+      "title": "Genkin's unique multiset-sum conjecture for groups with cyclic Sylow 2-subgroups"
+    },
+    "zh": {
+      "contribution": "在一个西洛二子群为循环群的有限交换群中，取一列至少含两项的元素。从这列元素中有放回地选取与原列项数相同的项，只有每个位置恰好选一次才会得到原列各项之和。Genkin 猜想，此时群的阶至少为以二为底、以原列项数为指数的幂，减去不超过原列项数的最大的二的整数次幂。",
+      "credit": "Vadim Genkin 于 2026 年提出这一猜想，并报告了元素个数至多为七时的验证结果。J. A. R. Fonollosa 提出了唯一多重集和条件及循环群情形的下界猜想。M. Inal 证明了有限交换群的一般最小阶并刻画了取等情形。T. N. Sitjar 用穷举验证了元素个数为八和九时的循环群情形。",
+      "motivation": "具有唯一多重集和性质的元素族可以用傅里叶变换精确求出矩阵的积和式。变换长度由群的阶决定，因此群阶的下界说明了这种变换最短可以做到多短。",
+      "statement": "设 $n\\ge 2$ 为整数，$G$ 为采用加法记号的有限交换群，其 Sylow $2$-子群为循环群。设 $g=(g_0,\\ldots,g_{n-1})$ 是 $G$ 中具有定义 1 所述唯一多重集和性质（UMS）的元素族。\n\n具体而言，对任意非负整数重数向量 $k=(k_0,\\ldots,k_{n-1})\\in\\mathbb{Z}_{\\ge 0}^n$，若\n$$\n\\sum_{i=0}^{n-1} k_i=n,\\qquad\n\\sum_{i=0}^{n-1} k_i g_i=\\sum_{i=0}^{n-1}g_i,\n$$\n则对每个 $i$ 都有 $k_i=1$。\n\n证明\n$$\n|G|\\ge 2^n-2^{\\lfloor\\log_2 n\\rfloor}.\n$$",
+      "title": "Genkin 的循环 Sylow 二子群唯一多重集和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-024109-3562-CyclicSylowTwoSubgroupUniqueMultisetSumBound",
+  "review_scope": {
+    "boundary_cases": "For n = 2 the bound is 2. In the paper’s displayed formula n = 1 is trivial since every group has order at least one, and n = 0 has no base-two logarithm. Odd-order groups have the trivial cyclic Sylow 2-subgroup. The trivial ambient group cannot satisfy UMS for n ≥ 2, as all n selections at one index give the same sum with a different multiplicity vector.",
+    "correspondence": {
+      "conclusion": "The order of the entire group is at least 2^n − 2^floor(log₂ n). The exponents and subtraction are natural, and 2^floor(log₂ n) ≤ n ≤ 2^n, so subtraction agrees with the ordinary integer expression.",
+      "correspondence": "Target.lean lines 4–14 express every clause. Multiplicative G presents the same group law in the notation of the Sylow API. A finite abelian group has a unique Sylow 2-subgroup, so quantifying over a Sylow witness with a cyclicity hypothesis expresses the source restriction.",
+      "definitions": "A family is a function on Fin n. A size-n multiset is a vector of nonnegative integers indexed by Fin n with total n. Its sum is the sum of the indexed elements weighted by those multiplicities. Nat.log2 gives the floor of the base-two logarithm for positive n.",
+      "hypotheses": "The size is at least two. The ambient group is finite, abelian and written additively. Its Sylow 2-subgroup is cyclic, including the trivial subgroup in odd order. For every size-n multiplicity vector with the same sum as the family, all multiplicities are one.",
+      "reviewer": "site-review-eTIgBiO4ouISDoOXKe0kepiPKEje2bLguUsehxKDJBU",
+      "scope": "Conjecture 24 specializes to Fonollosa’s Conjecture 2 on cyclic groups and also covers noncyclic groups with cyclic Sylow 2-subgroup. Conjecture 22 uses odd order and the stronger bound 2^n − 1, with an equality example. Conjecture 23 uses n at least three, excludes the elementary abelian group of order 2^(n−1), and asks for the gap bound 3 · 2^(n−2). The registered claim stands on its own and assumes neither adjacent conjecture.",
+      "source_statement": "Vadim Genkin, arXiv:2612.19109v1, Section 9, Conjecture 24, printed page 10. Section 1 and Definition 1 on printed page 1 supply the additive group and unique multiset sum conventions. README lines 5–16 spell out the claim."
+    },
+    "dependencies": "Definition 1 supplies the UMS meaning. Target.lean imports Mathlib and uses its group, Sylow, cyclicity, finite sum, cardinality and natural logarithm vocabulary. The conjecture statement imports no neighboring target or earlier result. Table 1 and Corollary 18 support the cited small cases.",
+    "domains": "The target ranges over natural sizes, finite additive commutative groups, their Sylow 2-subgroups, and all indexed families and natural multiplicity vectors on Fin n. Any finite carrier can be transported to a finite type in the stated universe. Zero entries and repeated selections are covered, and the target has no separate requirement that the family be injective.",
+    "nonvacuity": "The family (0, 1) in the group of integers modulo two satisfies UMS and attains the n = 2 bound. It also satisfies UMS in the group of integers modulo three, whose Sylow 2-subgroup is trivial. Section 1 reports Fonollosa’s construction attaining the bound in a cyclic group at every n ≥ 2.",
+    "preparer": "site-publication-bb7cfd4b6369b238d88f7feb3baa33b63641f780",
+    "reviewer": "site-review-eTIgBiO4ouISDoOXKe0kepiPKEje2bLguUsehxKDJBU",
+    "source_sha256": "15e5587f0fc0838cf20a77223c3923c274d0646add5b50e727c54ac69da5c207",
+    "target_digest": "cef2e6ec2bb5bd8947d77ccded2fcb1ae8cf5c5a2d46c151da08bb72ddbb106e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vadim Genkin"
+    ],
+    "locator": "arXiv:2612.19109v1, Section 9, Conjecture 24, printed p. 10. UMS Definition 1, printed p. 1. The nontrivial size range follows Conjecture 2, printed p. 2.",
+    "path": "README.md",
+    "prior_credit": "Definition 1 credits J. A. R. Fonollosa. Genkin's Conjecture 24 extends Fonollosa's cyclic minimum-modulus conjecture (Conjecture 2 in Genkin's paper). Fonollosa's super-increasing construction attains the proposed order in cyclic groups for every size in scope. Genkin credits M. Inal for the general lower bound and equality classification in Theorem 3 and cites S. Levinstein for an independent proof. Genkin reports verification of Conjecture 24 through size seven (Table 1 and Corollary 18). Genkin also credits T. N. Sitjar with exhaustive verification of the narrower cyclic conjecture for sizes eight and nine and cites Lean proofs for its smaller cases.",
+    "revision": "bb7cfd4b6369b238d88f7feb3baa33b63641f780",
+    "sha256": "15e5587f0fc0838cf20a77223c3923c274d0646add5b50e727c54ac69da5c207"
+  },
+  "source_digest": "15e5587f0fc0838cf20a77223c3923c274d0646add5b50e727c54ac69da5c207",
+  "sources": {
+    "README.md": {
+      "sha256": "15e5587f0fc0838cf20a77223c3923c274d0646add5b50e727c54ac69da5c207"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n →\n    ∀ (G : Type) [AddCommGroup G] [Fintype G]\n      (P : Sylow 2 (Multiplicative G)),\n      IsCyclic ↥(P.toSubgroup) →\n      ∀ (g : Fin n → G),\n        (∀ k : Fin n → ℕ,\n          Finset.univ.sum k = n →\n          Finset.univ.sum (fun i : Fin n => k i • g i) =\n            Finset.univ.sum g →\n          ∀ i, k i = 1) →\n        2 ^ n - 2 ^ (Nat.log2 n) ≤ Fintype.card G\n",
+    "state": "preparing",
+    "target_digest": "cef2e6ec2bb5bd8947d77ccded2fcb1ae8cf5c5a2d46c151da08bb72ddbb106e"
+  },
+  "target_id": "proposition"
+}
