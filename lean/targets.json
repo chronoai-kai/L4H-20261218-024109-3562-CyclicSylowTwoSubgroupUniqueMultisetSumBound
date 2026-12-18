@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cef2e6ec2bb5bd8947d77ccded2fcb1ae8cf5c5a2d46c151da08bb72ddbb106e",
-      "source": {
-        "revision": "bb7cfd4b6369b238d88f7feb3baa33b63641f780",
-        "path": "README.md",
-        "sha256": "15e5587f0fc0838cf20a77223c3923c274d0646add5b50e727c54ac69da5c207",
-        "authors": [
-          "Vadim Genkin"
-        ],
-        "locator": "arXiv:2612.19109v1, Section 9, Conjecture 24, printed p. 10. UMS Definition 1, printed p. 1. The nontrivial size range follows Conjecture 2, printed p. 2.",
-        "prior_credit": "Definition 1 credits J. A. R. Fonollosa. Genkin's Conjecture 24 extends Fonollosa's cyclic minimum-modulus conjecture (Conjecture 2 in Genkin's paper). Fonollosa's super-increasing construction attains the proposed order in cyclic groups for every size in scope. Genkin credits M. Inal for the general lower bound and equality classification in Theorem 3 and cites S. Levinstein for an independent proof. Genkin reports verification of Conjecture 24 through size seven (Table 1 and Corollary 18). Genkin also credits T. N. Sitjar with exhaustive verification of the narrower cyclic conjecture for sizes eight and nine and cites Lean proofs for its smaller cases."
-      },
       "reading": {
         "en": {
           "statement": "Let $n\\ge 2$ be an integer and let $G$ be a finite abelian group, written additively, whose Sylow $2$-subgroup is cyclic. Suppose that $g=(g_0,\\ldots,g_{n-1})$ is a family in $G$ with unique multiset sums (UMS) in the sense of Definition 1.\n\nExplicitly, for every vector of nonnegative integer multiplicities $k=(k_0,\\ldots,k_{n-1})\\in\\mathbb{Z}_{\\ge 0}^n$ satisfying\n$$\n\\sum_{i=0}^{n-1} k_i=n,\\qquad\n\\sum_{i=0}^{n-1} k_i g_i=\\sum_{i=0}^{n-1}g_i,\n$$\nwe have $k_i=1$ for every $i$.\n\nProve that\n$$\n|G|\\ge 2^n-2^{\\lfloor\\log_2 n\\rfloor}.\n$$",
@@ -35,7 +23,43 @@
           "title": "Genkin 的循环 Sylow 二子群唯一多重集和猜想",
           "value": "形式化 Genkin 对循环群最小模数问题的推广，可以明确所涉及的有限交换群类别（包括奇阶群）以及原文的非负整数重数唯一性条件，并为具有循环 Sylow 二子群的群给出精确的尖锐阶下界目标。原文报告了规模不超过七的验证，并记载了每个规模均能达到该下界的循环群构造。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "For n = 2 the bound is 2. In the paper’s displayed formula n = 1 is trivial since every group has order at least one, and n = 0 has no base-two logarithm. Odd-order groups have the trivial cyclic Sylow 2-subgroup. The trivial ambient group cannot satisfy UMS for n ≥ 2, as all n selections at one index give the same sum with a different multiplicity vector.",
+        "correspondence": {
+          "conclusion": "The order of the entire group is at least 2^n − 2^floor(log₂ n). The exponents and subtraction are natural, and 2^floor(log₂ n) ≤ n ≤ 2^n, so subtraction agrees with the ordinary integer expression.",
+          "correspondence": "Target.lean lines 4–14 express every clause. Multiplicative G presents the same group law in the notation of the Sylow API. A finite abelian group has a unique Sylow 2-subgroup, so quantifying over a Sylow witness with a cyclicity hypothesis expresses the source restriction.",
+          "definitions": "A family is a function on Fin n. A size-n multiset is a vector of nonnegative integers indexed by Fin n with total n. Its sum is the sum of the indexed elements weighted by those multiplicities. Nat.log2 gives the floor of the base-two logarithm for positive n.",
+          "hypotheses": "The size is at least two. The ambient group is finite, abelian and written additively. Its Sylow 2-subgroup is cyclic, including the trivial subgroup in odd order. For every size-n multiplicity vector with the same sum as the family, all multiplicities are one.",
+          "reviewer": "site-review-eTIgBiO4ouISDoOXKe0kepiPKEje2bLguUsehxKDJBU",
+          "scope": "Conjecture 24 specializes to Fonollosa’s Conjecture 2 on cyclic groups and also covers noncyclic groups with cyclic Sylow 2-subgroup. Conjecture 22 uses odd order and the stronger bound 2^n − 1, with an equality example. Conjecture 23 uses n at least three, excludes the elementary abelian group of order 2^(n−1), and asks for the gap bound 3 · 2^(n−2). The registered claim stands on its own and assumes neither adjacent conjecture.",
+          "source_statement": "Vadim Genkin, arXiv:2612.19109v1, Section 9, Conjecture 24, printed page 10. Section 1 and Definition 1 on printed page 1 supply the additive group and unique multiset sum conventions. README lines 5–16 spell out the claim."
+        },
+        "dependencies": "Definition 1 supplies the UMS meaning. Target.lean imports Mathlib and uses its group, Sylow, cyclicity, finite sum, cardinality and natural logarithm vocabulary. The conjecture statement imports no neighboring target or earlier result. Table 1 and Corollary 18 support the cited small cases.",
+        "domains": "The target ranges over natural sizes, finite additive commutative groups, their Sylow 2-subgroups, and all indexed families and natural multiplicity vectors on Fin n. Any finite carrier can be transported to a finite type in the stated universe. Zero entries and repeated selections are covered, and the target has no separate requirement that the family be injective.",
+        "evidence": {
+          "audit_sha256": "f3ee519394de4443898a93b523bfb84c64e499257eb3e7499202d8f61198227c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b2f134e185ffe60c1124c0f76301966e108bb4d5c19215d33a4525a110f07d34"
+        },
+        "nonvacuity": "The family (0, 1) in the group of integers modulo two satisfies UMS and attains the n = 2 bound. It also satisfies UMS in the group of integers modulo three, whose Sylow 2-subgroup is trivial. Section 1 reports Fonollosa’s construction attaining the bound in a cyclic group at every n ≥ 2.",
+        "preparer": "site-publication-bb7cfd4b6369b238d88f7feb3baa33b63641f780",
+        "reviewer": "site-review-eTIgBiO4ouISDoOXKe0kepiPKEje2bLguUsehxKDJBU",
+        "source_sha256": "15e5587f0fc0838cf20a77223c3923c274d0646add5b50e727c54ac69da5c207",
+        "target_digest": "cef2e6ec2bb5bd8947d77ccded2fcb1ae8cf5c5a2d46c151da08bb72ddbb106e"
+      },
+      "source": {
+        "authors": [
+          "Vadim Genkin"
+        ],
+        "locator": "arXiv:2612.19109v1, Section 9, Conjecture 24, printed p. 10. UMS Definition 1, printed p. 1. The nontrivial size range follows Conjecture 2, printed p. 2.",
+        "path": "README.md",
+        "prior_credit": "Definition 1 credits J. A. R. Fonollosa. Genkin's Conjecture 24 extends Fonollosa's cyclic minimum-modulus conjecture (Conjecture 2 in Genkin's paper). Fonollosa's super-increasing construction attains the proposed order in cyclic groups for every size in scope. Genkin credits M. Inal for the general lower bound and equality classification in Theorem 3 and cites S. Levinstein for an independent proof. Genkin reports verification of Conjecture 24 through size seven (Table 1 and Corollary 18). Genkin also credits T. N. Sitjar with exhaustive verification of the narrower cyclic conjecture for sizes eight and nine and cites Lean proofs for its smaller cases.",
+        "revision": "bb7cfd4b6369b238d88f7feb3baa33b63641f780",
+        "sha256": "15e5587f0fc0838cf20a77223c3923c274d0646add5b50e727c54ac69da5c207"
+      },
+      "state": "ready",
+      "target_digest": "cef2e6ec2bb5bd8947d77ccded2fcb1ae8cf5c5a2d46c151da08bb72ddbb106e"
     }
   }
 }
