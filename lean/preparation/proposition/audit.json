@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The statement includes n = 2. The n = 1 bound is automatic, and the source logarithm requires positive n.",
+      "clause": "size",
+      "conclusion": "The chosen n determines both exponents in the order bound.",
+      "definitions": "The same n determines the family index type and the required total multiplicity.",
+      "dependencies": "The guard uses natural arithmetic and the size convention stated in the README.",
+      "hypotheses": "The guard 2 ≤ n applies before the group and family are chosen.",
+      "nonvacuity": "The two-entry family (0, 1) in the cyclic group of order two realizes the first included size.",
+      "quantifiers": "The outer universal quantifier covers each natural number at least two, matching the admissible integer sizes.",
+      "scope_and_credit": "This is the nontrivial size range of Genkin’s Conjecture 24 and agrees with the range of its cyclic specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The group quantifier includes odd orders and finite groups whose underlying group is noncyclic.",
+      "clause": "ambient-group",
+      "conclusion": "Fintype.card G is the order of that ambient group.",
+      "definitions": "AddCommGroup expresses additive abelian group operations, and Fintype supplies finiteness.",
+      "dependencies": "The group and finiteness instances are the Mathlib representation of the ambient objects introduced in Section 1.",
+      "hypotheses": "The group structure and finiteness apply to the entire ambient group before the Sylow condition.",
+      "nonvacuity": "The product of one cyclic group of order two and two cyclic groups of order three has cyclic Sylow 2-subgroup and admits a two-entry UMS family using the nonzero element of its order-two factor.",
+      "quantifiers": "The target quantifies over every carrier with an additive commutative group and a finite enumeration.",
+      "scope_and_credit": "The ambient group class allows the broader scope of Genkin’s conjecture beyond Fonollosa’s cyclic specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Odd order gives a trivial cyclic subgroup. A Sylow 2-subgroup of order two is also cyclic.",
+      "clause": "cyclic-sylow-two",
+      "conclusion": "The bound concerns the order of G once its Sylow 2-subgroup meets the hypothesis.",
+      "definitions": "Multiplicative G presents the additive operation multiplicatively, and the subgroup carrier is the input to IsCyclic.",
+      "dependencies": "The notation uses Mathlib’s Sylow and IsCyclic types and ordinary existence and uniqueness of Sylow subgroups in the finite abelian setting.",
+      "hypotheses": "The antecedent concerns a Sylow subgroup at the prime two, with cyclicity assumed for that subgroup.",
+      "nonvacuity": "The cyclic groups of orders two and three satisfy this restriction with different Sylow 2-subgroup orders.",
+      "quantifiers": "Every choice of the Sylow subgroup is quantified. Existence and uniqueness in finite abelian groups make the condition intrinsic to G.",
+      "scope_and_credit": "Cyclic Sylow 2-subgroup is the restriction of Genkin’s Conjecture 24. Conjectures 22 and 23 have their own group restrictions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated values are syntactically allowed. If two values coincide, omitting one index and doubling the other violates UMS.",
+      "clause": "indexed-family",
+      "conclusion": "The order bound applies to G for each indexed family satisfying UMS.",
+      "definitions": "Fin n provides exactly the n ordered index positions used in the source family.",
+      "dependencies": "The family representation follows Section 1 and uses the Lean finite index type.",
+      "hypotheses": "UMS is imposed on this indexed family through the implication that follows its binder.",
+      "nonvacuity": "The family with values zero and one in the group of order two supplies an indexed witness.",
+      "quantifiers": "Every function from Fin n to the ambient group is covered by the family quantifier.",
+      "scope_and_credit": "The indexed family formulation follows Fonollosa’s Definition 1 as quoted by Genkin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coordinate may be zero or larger than one. A wrong total falls outside the size-n multiset test.",
+      "clause": "multiplicity-and-size",
+      "conclusion": "For vectors meeting the size and equal-sum premises, the UMS conclusion requires every coordinate to be one.",
+      "definitions": "Natural values encode nonnegative integer multiplicities, and the sum over Finset.univ counts the selected entries.",
+      "dependencies": "Definition 1 supplies the size condition, and the Lean finite sum enumerates every coordinate.",
+      "hypotheses": "The exact total n is the first premise tested inside the UMS condition.",
+      "nonvacuity": "The all-ones vector has total n. At n = 2 the vectors (2, 0) and (0, 2) are also size-two candidates.",
+      "quantifiers": "Every function from Fin n to the natural numbers is tested when its coordinate sum equals n.",
+      "scope_and_credit": "Fonollosa’s UMS definition compares multiplicity vectors with natural entries and a fixed total.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coordinate with multiplicity zero contributes zero. Candidate sums use the addition of the ambient group, including any torsion.",
+      "clause": "sum-matches-all-ones",
+      "conclusion": "When equality holds at total n, UMS forces the candidate to be the all-ones vector.",
+      "definitions": "Natural scalar multiplication is repeated addition, and the unweighted sum is the sum with all multiplicities equal to one.",
+      "dependencies": "Definition 1 uses the same weighted sum, expressed here using Mathlib’s natural scalar action and Finset.sum.",
+      "hypotheses": "The premise compares the candidate with the sum of the original family after imposing total multiplicity n.",
+      "nonvacuity": "The all-ones vector gives equality in every group. For (0, 1) modulo two the other size-two vectors both sum to zero.",
+      "quantifiers": "The weighted-sum equality is tested for the same k and g over the complete finite index set.",
+      "scope_and_credit": "The comparison with the original family sum comes from Fonollosa’s UMS definition quoted by Genkin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition permits other size-n vectors with different sums and excludes any different vector with the original sum.",
+      "clause": "only-all-ones",
+      "conclusion": "This is the conclusion of the UMS implication and forms part of the hypothesis of the ambient order theorem.",
+      "definitions": "Pointwise equality to one is equivalent to equality with the all-ones vector.",
+      "dependencies": "Pointwise equality expresses the vector equality in Definition 1 without a separate vector representation.",
+      "hypotheses": "Both total multiplicity n and equality to the original sum are premises of the all-ones condition.",
+      "nonvacuity": "The all-ones vector supplies a qualifying vector, so the UMS implication tests an attained sum.",
+      "quantifiers": "The conclusion ranges over every index i of Fin n for each qualifying multiplicity vector.",
+      "scope_and_credit": "This is the uniqueness in Fonollosa’s UMS definition as used in Genkin’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The subtraction is exact because 2^floor(log₂ n) ≤ n ≤ 2^n. At n = 2 the lower bound is 2, and at n = 7 it is 124.",
+      "clause": "order-bound",
+      "conclusion": "Writing the natural inequality with the lower bound on the left gives exactly the source inequality.",
+      "definitions": "For n ≥ 2, Nat.log2 n is the greatest r with 2^r ≤ n, and Fintype.card G is the group order.",
+      "dependencies": "The bound uses natural powers, logarithm and subtraction. Genkin’s Table 1 and Corollary 18 establish the cited small cases separately.",
+      "hypotheses": "The bound uses the UMS and cyclic Sylow hypotheses together. No equality characterization is assumed.",
+      "nonvacuity": "The example modulo two attains the first bound. The paper reports a cyclic construction attaining the bound at each n.",
+      "quantifiers": "The bound follows for every size, ambient group, Sylow witness and family satisfying the displayed hypotheses.",
+      "scope_and_credit": "The bound belongs to Genkin’s Conjecture 24. Inal’s Theorem 3 gives the general baseline of 2^(n−1). Fonollosa’s construction and Sitjar’s cyclic cases give related results.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b2f134e185ffe60c1124c0f76301966e108bb4d5c19215d33a4525a110f07d34",
+  "repository": "lean4human/L4H-20261218-024109-3562-CyclicSylowTwoSubgroupUniqueMultisetSumBound",
+  "reviewer_operation": "site-review-eTIgBiO4ouISDoOXKe0kepiPKEje2bLguUsehxKDJBU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The statement portion of the frozen README and Target.lean correspond clause by clause to Section 9, Conjecture 24, using Section 1 and Definition 1 for the ambient conventions and UMS. The eight clauses cover size, group, cyclic Sylow 2-subgroup, indexed family, natural multiplicities and their total, equality to the original sum, uniqueness of the all-ones vector, and the exact order bound. Both frozen URLs identify commit bb7cfd4b6369b238d88f7feb3baa33b63641f780. The locally computed Target.lean SHA-256 is cef2e6ec2bb5bd8947d77ccded2fcb1ae8cf5c5a2d46c151da08bb72ddbb106e, and both frozen records give revision 1. Commit identity is corroborated by the pinned coordinates in the supplied context. The supplied context provides the commit identity, and the Git commit object would be needed for a direct Git-level check. The English and Chinese reading copy describe the same definition, group restriction, bound and credit. The frozen README has the conjecture statement in English and the admin references carry matching Chinese citations and locators. The original-conjecture role belongs to Genkin at Conjecture 24, with proposer and source year 2026. The open-as-of role is supported as of 2026-12-01 by the version date, Section 9’s discussion, Table 1 on printed page 7 and Corollary 18 on printed page 8. The general conjecture remained open in that source, with sizes two through seven established. Fonollosa’s Theorem A gives a cyclic construction at the bound and his Conjecture 2 is the cyclic specialization. Inal’s Theorem 3 gives the exact general minimum and equality characterization. Sitjar’s sizes eight and nine concern cyclic groups. These three related references are correctly left without a full-target proof or prior-solution role. The paper establishes the n = 7 case at order 124 using Theorem 16 and Corollary 18. Conjecture 22 asks for the odd-order bound and Conjecture 23 for the gap outside the elementary abelian minimum group. Neither enters this proposition as a dependency.",
+  "source_digest": "15e5587f0fc0838cf20a77223c3923c274d0646add5b50e727c54ac69da5c207",
+  "target_id": "proposition"
+}
