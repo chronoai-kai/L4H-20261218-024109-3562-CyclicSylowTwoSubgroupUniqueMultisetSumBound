@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-024109-3562-CyclicSylowTwoSubgroupUniqueMultisetSumBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cef2e6ec2bb5bd8947d77ccded2fcb1ae8cf5c5a2d46c151da08bb72ddbb106e",
+      "source": {
+        "revision": "bb7cfd4b6369b238d88f7feb3baa33b63641f780",
+        "path": "README.md",
+        "sha256": "15e5587f0fc0838cf20a77223c3923c274d0646add5b50e727c54ac69da5c207",
+        "authors": [
+          "Vadim Genkin"
+        ],
+        "locator": "arXiv:2612.19109v1, Section 9, Conjecture 24, printed p. 10. UMS Definition 1, printed p. 1. The nontrivial size range follows Conjecture 2, printed p. 2.",
+        "prior_credit": "Definition 1 credits J. A. R. Fonollosa. Genkin's Conjecture 24 extends Fonollosa's cyclic minimum-modulus conjecture (Conjecture 2 in Genkin's paper). Fonollosa's super-increasing construction attains the proposed order in cyclic groups for every size in scope. Genkin credits M. Inal for the general lower bound and equality classification in Theorem 3 and cites S. Levinstein for an independent proof. Genkin reports verification of Conjecture 24 through size seven (Table 1 and Corollary 18). Genkin also credits T. N. Sitjar with exhaustive verification of the narrower cyclic conjecture for sizes eight and nine and cites Lean proofs for its smaller cases."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 2$ be an integer and let $G$ be a finite abelian group, written additively, whose Sylow $2$-subgroup is cyclic. Suppose that $g=(g_0,\\ldots,g_{n-1})$ is a family in $G$ with unique multiset sums (UMS) in the sense of Definition 1.\n\nExplicitly, for every vector of nonnegative integer multiplicities $k=(k_0,\\ldots,k_{n-1})\\in\\mathbb{Z}_{\\ge 0}^n$ satisfying\n$$\n\\sum_{i=0}^{n-1} k_i=n,\\qquad\n\\sum_{i=0}^{n-1} k_i g_i=\\sum_{i=0}^{n-1}g_i,\n$$\nwe have $k_i=1$ for every $i$.\n\nProve that\n$$\n|G|\\ge 2^n-2^{\\lfloor\\log_2 n\\rfloor}.\n$$",
+          "title": "Genkin's unique multiset-sum conjecture for groups with cyclic Sylow 2-subgroups",
+          "value": "Formalizing Genkin's extension of the cyclic minimum-modulus problem fixes the class of finite abelian groups, including odd-order groups, and the original natural-multiplicity uniqueness condition. It supplies a precise sharp lower-bound target for groups with cyclic Sylow 2-subgroups. The source reports verification through size seven and an attaining cyclic construction for every size."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 2$ 为整数，$G$ 为采用加法记号的有限交换群，其 Sylow $2$-子群为循环群。设 $g=(g_0,\\ldots,g_{n-1})$ 是 $G$ 中具有定义 1 所述唯一多重集和性质（UMS）的元素族。\n\n具体而言，对任意非负整数重数向量 $k=(k_0,\\ldots,k_{n-1})\\in\\mathbb{Z}_{\\ge 0}^n$，若\n$$\n\\sum_{i=0}^{n-1} k_i=n,\\qquad\n\\sum_{i=0}^{n-1} k_i g_i=\\sum_{i=0}^{n-1}g_i,\n$$\n则对每个 $i$ 都有 $k_i=1$。\n\n证明\n$$\n|G|\\ge 2^n-2^{\\lfloor\\log_2 n\\rfloor}.\n$$",
+          "title": "Genkin 的循环 Sylow 二子群唯一多重集和猜想",
+          "value": "形式化 Genkin 对循环群最小模数问题的推广，可以明确所涉及的有限交换群类别（包括奇阶群）以及原文的非负整数重数唯一性条件，并为具有循环 Sylow 二子群的群给出精确的尖锐阶下界目标。原文报告了规模不超过七的验证，并记载了每个规模均能达到该下界的循环群构造。"
+        }
+      }
+    }
+  }
 }
